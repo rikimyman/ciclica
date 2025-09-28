@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e1e1e;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.controls-header {
+    background-color: #2a2a2a;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border-bottom: 1px solid #404040;
+    flex-shrink: 0;
+}
+
+.symbol-controls select {
+    background-color: #3a3a3a;
+    color: white;
+    border: 1px solid #555;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+
+.timeframe-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeframe-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.timeframe-btn {
+    background-color: #3a3a3a;
+    color: white;
+    border: 1px solid #555;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.timeframe-btn:hover {
+    background-color: #4a4a4a;
+}
+
+.timeframe-btn.active {
+    background-color: #0078d4;
+    border-color: #0078d4;
+}
+
+.chart-controls {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.chart-controls button {
+    background-color: #3a3a3a;
+    color: white;
+    border: 1px solid #555;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chart-controls button:hover {
+    background-color: #4a4a4a;
+}
+
+.chart-container {
+    flex: 1;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.chart-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#candlestickChart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.chart-info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #404040;
+    max-width: 300px;
+    font-size: 14px;
+    z-index: 10;
+}
+
+.chart-info h2 {
+    margin: 0 0 10px 0;
+    color: #0078d4;
+}
+
+.chart-info ul {
+    margin: 10px 0 0 0;
+    padding-left: 20px;
+}
+
+.chart-info li {
+    margin: 5px 0;
+    color: #cccccc;
+}
+
+.status-bar {
+    background-color: #2a2a2a;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #404040;
+    flex-shrink: 0;
+}
+
+.loading-indicator {
+    color: #0078d4;
+    display: none;
+}
+
+.loading-indicator.active {
+    display: block;
+}
+
+.price-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.price-info span {
+    font-weight: 500;
+}
+
+#current-price {
+    font-size: 18px;
+    color: #4caf50;
+}
+
+#price-change.positive {
+    color: #4caf50;
+}
+
+#price-change.negative {
+    color: #f44336;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .controls-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .timeframe-buttons {
+        flex-wrap: wrap;
+    }
+    
+    .chart-controls {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .status-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

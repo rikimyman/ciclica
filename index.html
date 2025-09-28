@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Candlestick Chart - Binance Data</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@2.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="controls-header">
+            <div class="symbol-controls">
+                <label for="symbol-select">Symbol:</label>
+                <select id="symbol-select">
+                    <option value="SUIUSDT" selected>SUI/USDT</option>
+                    <option value="BTCUSDT">BTC/USDT</option>
+                    <option value="ETHUSDT">ETH/USDT</option>
+                    <option value="ADAUSDT">ADA/USDT</option>
+                    <option value="DOGEUSDT">DOGE/USDT</option>
+                    <option value="SOLUSDT">SOL/USDT</option>
+                    <option value="DOTUSDT">DOT/USDT</option>
+                </select>
+            </div>
+            
+            <div class="timeframe-controls">
+                <label>Time Frame:</label>
+                <div class="timeframe-buttons">
+                    <button class="timeframe-btn" data-interval="1m">1m</button>
+                    <button class="timeframe-btn" data-interval="5m">5m</button>
+                    <button class="timeframe-btn" data-interval="15m">15m</button>
+                    <button class="timeframe-btn" data-interval="1h">1h</button>
+                    <button class="timeframe-btn active" data-interval="4h">4h</button>
+                    <button class="timeframe-btn" data-interval="1d">1d</button>
+                    <button class="timeframe-btn" data-interval="1w">1w</button>
+                </div>
+            </div>
+            
+            <div class="chart-controls">
+                <button id="zoom-in">Zoom In</button>
+                <button id="zoom-out">Zoom Out</button>
+                <button id="reset-zoom">Reset Zoom</button>
+                <button id="load-more">Load More</button>
+                <button id="refresh-data">Refresh</button>
+            </div>
+        </header>
+
+        <div class="chart-container">
+            <div class="chart-wrapper">
+                <canvas id="candlestickChart"></canvas>
+            </div>
+        </div>
+
+        <div class="status-bar">
+                        <div class="loading-indicator" id="loading" style="display: none;">Loading chart...</div>
+            <div class="price-info" id="price-info">
+                <span id="current-price">--</span>
+                <span id="price-change">--</span>
+                <span id="volume">Volume: --</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="working-candlestick.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>Testing Binance API</h1>
+    <div id="status">Testing...</div>
+    <div id="result"></div>
+
+    <script>
+        const statusDiv = document.getElementById('status');
+        const resultDiv = document.getElementById('result');
+
+        console.log('Starting API test...');
+        
+        // Test 1: Ping
+        statusDiv.textContent = 'Testing ping...';
+        fetch('https://api.binance.com/api/v3/ping')
+            .then(response => {
+                console.log('Ping response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Ping successful:', data);
+                statusDiv.textContent = 'Ping successful, testing klines...';
+                
+                // Test 2: Get some kline data
+                return fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=5');
+            })
+            .then(response => {
+                console.log('Klines response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Klines data:', data);
+                statusDiv.textContent = 'Success! API is working.';
+                resultDiv.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            })
+            .catch(error => {
+                console.error('API test failed:', error);
+                statusDiv.textContent = 'Error: ' + error.message;
+                resultDiv.textContent = 'This is likely a CORS (Cross-Origin Resource Sharing) issue. The Binance API blocks requests from web browsers for security reasons.';
+            });
+    </script>
+</body>
+</html>
